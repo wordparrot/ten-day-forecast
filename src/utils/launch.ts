@@ -116,11 +116,8 @@ function mergeForecasts(
     }
 
     return weatherHours.map(weatherHour => {
-
-        // exact match first
         let marineHour = marineMap.get(weatherHour.timestamp);
 
-        // fallback: nearest hour match (important for tail issues)
         if (!marineHour) {
             const fallback = marineHours.find(m =>
                 Math.abs(m.timestamp - weatherHour.timestamp) <= 60 * 60 * 1000
@@ -147,7 +144,7 @@ function mergeForecasts(
                 !!marineHour &&
                 calculateLaunchViability(weatherHour, marineHour),
         };
-    });
+    }) as HourAssessment[];
 }
 
 /* ---------------------------------- */
@@ -240,7 +237,7 @@ export async function buildForecastPeriod(
 
         days.push(
             buildLaunchDay(
-                dayStart.getTime(),
+                businessHours[0]?.timestamp ?? dayStart.getTime(),
                 businessHours,
             ),
         );

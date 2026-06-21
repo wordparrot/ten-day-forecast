@@ -1,20 +1,20 @@
 import {
     Paper,
-    TextField,
     Button,
-    Box,
-    Typography,
+    FormControl,
+    InputLabel,
+    Select,
+    MenuItem,
 } from '@mui/material';
 
-export interface LocationInput {
-    name: string;
-    latitude: string;
-    longitude: string;
-}
+import type { SelectChangeEvent } from '@mui/material/Select';
+
+import { GULFPORT_LOCATION } from '../data/Gulfport';
+import type { ForecastLocation } from '../types/ForecastLocation';
 
 interface Props {
-    value: LocationInput;
-    onChange: (next: LocationInput) => void;
+    value: ForecastLocation;
+    onChange: (next: ForecastLocation) => void;
     onSubmit: () => void;
     disabled?: boolean;
     buttonLabel?: string;
@@ -28,17 +28,20 @@ export function ForecastLocationForm({
     buttonLabel = 'Fetch Forecast',
 }: Props) {
 
-    function update(field: keyof LocationInput, v: string) {
-        onChange({
-            ...value,
-            [field]: v,
-        });
-    }
+    function handleLocationChange(
+        event: SelectChangeEvent<string>,
+    ) {
 
-    const canSubmit =
-        value.name &&
-        value.latitude &&
-        value.longitude;
+        switch (event.target.value) {
+
+            case GULFPORT_LOCATION.name:
+                onChange(GULFPORT_LOCATION);
+                break;
+
+            default:
+                onChange(GULFPORT_LOCATION);
+        }
+    }
 
     return (
         <Paper
@@ -48,43 +51,33 @@ export function ForecastLocationForm({
                 backgroundColor: '#fff',
             }}
         >
-            <Box display="flex" flexDirection="column" gap={4}>
-                <TextField
-                    size="small"
-                    label="Location Name"
+            <FormControl
+                fullWidth
+                size="small"
+            >
+                <InputLabel>
+                    Launch Site
+                </InputLabel>
+
+                <Select
+                    label="Launch Site"
                     value={value.name}
-                    onChange={(e) => update('name', e.target.value)}
-                    fullWidth
-                    style={{ marginBottom: '15px'}}
-                />
-
-                <TextField
-                    size="small"
-                    label="Latitude"
-                    value={value.latitude}
-                    onChange={(e) => update('latitude', e.target.value)}
-                    fullWidth
-                    style={{ marginBottom: '15px'}}
-                />
-
-                <TextField
-                    size="small"
-                    label="Longitude"
-                    value={value.longitude}
-                    onChange={(e) => update('longitude', e.target.value)}
-                    fullWidth
-                    style={{ marginBottom: '15px'}}
-                />
-
-                <Button
-                    variant="contained"
-                    disabled={!canSubmit || disabled}
-                    onClick={onSubmit}
-                    fullWidth
+                    onChange={handleLocationChange}
                 >
-                    {buttonLabel}
-                </Button>
-            </Box>
+                    <MenuItem value={GULFPORT_LOCATION.name}>
+                        {GULFPORT_LOCATION.name}
+                    </MenuItem>
+                </Select>
+            </FormControl>
+
+            <Button
+                variant="contained"
+                disabled={disabled}
+                onClick={onSubmit}
+                fullWidth
+            >
+                {buttonLabel}
+            </Button>
         </Paper>
     );
 }

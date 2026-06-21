@@ -10,7 +10,7 @@ export async function getMarineForecast(
         `https://marine-api.open-meteo.com/v1/marine` +
         `?latitude=${location.latitude}` +
         `&longitude=${location.longitude}` +
-        `&hourly=wave_height,wind_wave_height,swell_wave_height` + 
+        `&hourly=wave_height` + 
         `&forecast_days=12`;
 
     const res = await fetch(url);
@@ -28,12 +28,7 @@ export async function getMarineForecast(
     for (let i = 0; i < hourly.time.length; i++) {
         result.push({
             timestamp: Date.parse(hourly.time[i]),
-
             waveHeight: hourly.wave_height[i],
-
-            windWaveHeight: hourly.wind_wave_height[i],
-
-            swellWaveHeight: hourly.swell_wave_height[i],
         });
     }
 

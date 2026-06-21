@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# Gulfport Launch Forecast
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React + TypeScript application that evaluates demo viability at Gulfport, Mississippi using weather and marine forecast data from Open-Meteo.
 
-Currently, two official plugins are available:
+The application retrieves forecast data, evaluates launch conditions against predefined rules, and identifies available launch windows during business hours.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* 10-day forecast outlook
+* Launch viability assessment
+* Hour-by-hour condition breakdown within demo location business hours
+* Gulfport launch site preset
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology Stack
 
-## Expanding the ESLint configuration
+* React
+* TypeScript
+* Vite
+* Material UI
+* Open-Meteo Weather API
+* Open-Meteo Marine API
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Install dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Start the development server:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Vite will display the local development URL in the terminal.
+
+## Building for Production
+
+```bash
+npm run build
+```
+
+## Forecast Rules
+
+A forecast hour is considered viable when:
+
+* Wind speed ≤ 15 knots
+* Wave height < 4 feet
+* Precipitation = 0
+* Visibility ≥ 5000 meters
+
+A launch window is generated when the required number of consecutive viable hours are available during business hours.
+
+## Business Hours
+
+Launch windows are evaluated using Central Time (America/Chicago):
+
+* 9:00 AM
+* 5:00 PM
+
+## Data Sources
+
+* Open-Meteo Weather Forecast API
+* Open-Meteo Marine Forecast API

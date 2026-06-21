@@ -15,10 +15,6 @@ import {
 
 import type { LaunchDay } from '../types/LaunchDay';
 
-/* ---------------------------------- */
-/* Local formatting helpers           */
-/* ---------------------------------- */
-
 function formatTime(timestamp: number) {
     return new Date(timestamp).toLocaleTimeString([], {
         hour: '2-digit',
@@ -29,10 +25,6 @@ function formatTime(timestamp: number) {
 function formatTimeRange(start: number, end: number) {
     return `${formatTime(start)} → ${formatTime(end)}`;
 }
-
-/* ---------------------------------- */
-/* Component                          */
-/* ---------------------------------- */
 
 interface Props {
     open: boolean;

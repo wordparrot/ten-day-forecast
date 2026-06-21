@@ -3,5 +3,4 @@ export interface WeatherHour {
     windSpeed: number;
     precipitation: number;
     visibility: number;
-    weatherCode: number;
 }

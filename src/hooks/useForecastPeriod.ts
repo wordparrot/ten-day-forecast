@@ -36,6 +36,6 @@ export function useForecastPeriod() {
         forecast,
         loading,
         error,
-        loadForecast,   // <-- this is your "trigger function"
+        loadForecast,
     };
 }

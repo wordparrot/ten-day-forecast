@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
     Table,
     TableBody,
@@ -7,7 +7,6 @@ import {
     TableHead,
     TableRow,
     Paper,
-    Box,
     Typography,
     CircularProgress,
     Button,
@@ -15,8 +14,10 @@ import {
 
 import { useForecastPeriod } from '../hooks/useForecastPeriod';
 import { ForecastLocationForm } from './ForecastLocationForm';
-import type { LocationInput } from './ForecastLocationForm';
 import { LaunchDayDialog } from './LaunchDayDialog';
+import type { ForecastLocation } from '../types/ForecastLocation';
+import type { LaunchDay } from '../types/LaunchDay';
+import { GULFPORT_LOCATION } from '../data/Gulfport';
 
 function formatDate(timestamp: number) {
     return new Date(timestamp).toLocaleDateString();
@@ -31,13 +32,9 @@ export function ForecastTable() {
         loadForecast,
     } = useForecastPeriod();
 
-    const [forecastLocation, setForecastLocation] = useState<LocationInput>({
-        name: 'Gulfport, MS',
-        latitude: '30.3674',
-        longitude: '-89.0928',
-    });
+    const [forecastLocation, setForecastLocation] = useState<ForecastLocation>(GULFPORT_LOCATION);
 
-    const [selectedDay, setSelectedDay] = useState<any | null>(null);
+    const [selectedDay, setSelectedDay] = useState<LaunchDay | null>(null);
 
     async function handleFetch() {
         await loadForecast(forecastLocation);
@@ -45,15 +42,13 @@ export function ForecastTable() {
 
     if (loading) {
         return (
-            <Box display="flex" justifyContent="center" mt={4}>
-                <CircularProgress />
-            </Box>
+            <CircularProgress />
         );
     }
 
     if (error) {
         return (
-            <Box>
+            <>
                 <ForecastLocationForm
                     value={forecastLocation}
                     onChange={setForecastLocation}
@@ -61,11 +56,10 @@ export function ForecastTable() {
                     disabled={loading}
                     buttonLabel="Retry Forecast"
                 />
-
-                <Typography variant="h6" color="error" mt={2}>
+                <Typography variant="h6" color="error" style={{ marginTop: '15px' }}>
                     Forecast Error - Data could not be retrieved.
                 </Typography>
-            </Box>
+            </>
         );
     }
 
@@ -80,7 +74,7 @@ export function ForecastTable() {
     }
 
     return (
-        <Box>
+        <>
             <ForecastLocationForm
                 value={forecastLocation}
                 onChange={setForecastLocation}
@@ -98,7 +92,7 @@ export function ForecastTable() {
                         <TableRow>
                             <TableCell>Date</TableCell>
                             <TableCell>Demo Viable?</TableCell>
-                            <TableCell>Intervals Available</TableCell>
+                            <TableCell>Time Intervals Available</TableCell>
                             <TableCell>Details</TableCell>
                         </TableRow>
                     </TableHead>
@@ -146,6 +140,6 @@ export function ForecastTable() {
                 day={selectedDay}
                 onClose={() => setSelectedDay(null)}
             />
-        </Box>
+        </>
     );
 }

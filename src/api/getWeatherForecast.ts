@@ -8,7 +8,7 @@ export async function getWeatherForecast(location: ForecastLocation): Promise<We
         `https://api.open-meteo.com/v1/forecast` +
         `?latitude=${location.latitude}` +
         `&longitude=${location.longitude}` +
-        `&hourly=wind_speed_10m,precipitation,visibility,weather_code` +
+        `&hourly=wind_speed_10m,precipitation,visibility` +
         `&wind_speed_unit=kn` + 
         `&forecast_days=12`;
 
@@ -28,14 +28,9 @@ export async function getWeatherForecast(location: ForecastLocation): Promise<We
 
         result.push({
             timestamp: Date.parse(hourly.time[i]),
-
             windSpeed: hourly.wind_speed_10m[i],
-
             precipitation: hourly.precipitation[i],
-
             visibility: hourly.visibility[i],
-
-            weatherCode: hourly.weather_code[i],
         });
     }
 
