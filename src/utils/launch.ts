@@ -8,8 +8,9 @@ import type {
 import type { ForecastLocation } from "../types/ForecastLocation";
 import type { ForecastPeriod } from "../types/ForecastPeriod";
 
-import { getWeatherForecast } from "../api/getWeatherForecast";
-import { getMarineForecast } from "../api/getMarineForecast";
+// import { getWeatherForecast } from "../api/getWeatherForecast";
+// import { getMarineForecast } from "../api/getMarineForecast";
+import { getMarineForecast, getWeatherForecast } from '../foundry';
 import { REQUIRED_HOURS } from "../types/LaunchDay";
 
 /* ---------------------------------- */

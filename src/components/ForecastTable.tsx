@@ -10,6 +10,7 @@ import {
     Typography,
     CircularProgress,
     Button,
+    Box,
 } from '@mui/material';
 
 import { useForecastPeriod } from '../hooks/useForecastPeriod';
@@ -18,6 +19,7 @@ import { LaunchDayDialog } from './LaunchDayDialog';
 import type { ForecastLocation } from '../types/ForecastLocation';
 import type { LaunchDay } from '../types/LaunchDay';
 import { GULFPORT_LOCATION } from '../data/Gulfport';
+import FoundryLed from './FoundryLED';
 
 function formatDate(timestamp: number) {
     return new Date(timestamp).toLocaleDateString();
@@ -65,11 +67,16 @@ export function ForecastTable() {
 
     if (!forecast) {
         return (
-            <ForecastLocationForm
-                value={forecastLocation}
-                onChange={setForecastLocation}
-                onSubmit={handleFetch}
-            />
+            <>
+                <ForecastLocationForm
+                    value={forecastLocation}
+                    onChange={setForecastLocation}
+                    onSubmit={handleFetch}
+                />
+                <Box display="flex" justifyContent="center">
+                    <FoundryLed enabled={false} />
+                </Box>
+            </>
         );
     }
 
@@ -82,7 +89,9 @@ export function ForecastTable() {
                 disabled={loading}
                 buttonLabel="Show Forecast"
             />
-
+            <Box display="flex" justifyContent="flex-start">
+                <FoundryLed enabled={true} />
+            </Box>
             <br />
 
             <TableContainer component={Paper}>
