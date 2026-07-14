@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 # Set for location of data being gathered
 LOCATION = "Gulfport_MS"
 LATITUDE = "30.3674"
-LONGITUDE = "-09.0928"
+LONGITUDE = "-89.0928"
 
 SOURCE_ID_MARINE = "ri.magritte..source.2c63e24f-63b7-48b4-8479-583c970584d2"  # Data Connection RID
 SOURCE_ID_FORECAST = "ri.magritte..source.8d3cfd84-c2f9-4102-86ea-86280eb2a7cd"
